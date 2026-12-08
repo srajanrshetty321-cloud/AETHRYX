@@ -254,12 +254,6 @@ The platform helps users explore environmental changes, identify significant tre
 
 ---
 
-## 📄 License
-
-Add an appropriate open-source license before distributing the project.
-
----
-
 ### AETHRYX
 **Your Voice. Earth's Intelligence.**
 

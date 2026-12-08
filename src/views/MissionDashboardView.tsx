@@ -201,7 +201,7 @@ export function MissionDashboardView({
             NASA SPACE APPS CHALLENGE 2026 · BE AN EARTH SYSTEM TREND DETECTIVE
           </div>
           <h1 className="text-xl sm:text-2xl font-bold text-slate-50 tracking-tight">
-            AETHRYX JARVIS Mission Control
+            AETHRYX
           </h1>
           <p className="text-xs text-slate-400">
             Active Target: <span className="text-slate-100 font-medium">{activeRegion.name}</span>{' '}

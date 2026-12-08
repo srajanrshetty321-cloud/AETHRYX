@@ -447,7 +447,7 @@ export function AiAssistantView({
         <div className="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
           <div>
             <div className="text-sm font-semibold text-slate-100">
-              AETHRYX JARVIS — Your Earth Intelligence Assistant
+              AETHRYX — Your Earth Intelligence Assistant
             </div>
             <div className="text-[11px] text-slate-400">
               Evidence-grounded answers citing actual NASA observations, statistics, and limitations

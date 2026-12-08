@@ -322,7 +322,7 @@ export default function App() {
             <AethryxEmblem className="w-7 h-7 shrink-0" />
             {!sidebarCollapsed && (
               <div className="min-w-0">
-                <div className="text-sm font-bold tracking-tight text-slate-50 truncate">AETHRYX JARVIS</div>
+                <div className="text-sm font-bold tracking-tight text-slate-50 truncate">AETHRYX</div>
                 <div className="text-[10px] text-cyan-400 truncate">Your Voice. Earth's Intelligence.</div>
               </div>
             )}
@@ -379,7 +379,7 @@ export default function App() {
             <div className="h-14 px-4 border-b border-slate-800 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <AethryxEmblem className="w-6 h-6" />
-                <span className="text-sm font-bold text-slate-100">AETHRYX JARVIS</span>
+                <span className="text-sm font-bold text-slate-100">AETHRYX</span>
               </div>
               <button type="button" onClick={() => setMobileMenuOpen(false)} className="p-1 text-slate-400">
                 <X className="w-5 h-5" />

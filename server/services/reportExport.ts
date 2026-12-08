@@ -21,7 +21,7 @@ function csvCell(val: unknown): string {
 export function generateCsvReport(bundle: FullAnalysisBundle, aiSummary?: string): string {
   const { region, provenance, trend, anomalies } = bundle;
   const lines: string[] = [
-    `# AETHRYX JARVIS — Scientific Earth System Trend Report`,
+    `# AETHRYX — Scientific Earth System Trend Report`,
     `# Data Mode,${csvCell(provenance.dataMode)}`,
     `# Region,${csvCell(region.name)} (${region.lat}, ${region.lon})`,
     `# Dataset,${csvCell(provenance.officialDatasetName)} (${csvCell(provenance.productId)})`,
@@ -163,7 +163,7 @@ export function generateHtmlReport(bundle: FullAnalysisBundle, aiSummary?: strin
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<title>AETHRYX JARVIS Scientific Report — ${escapeHtml(region.name)}</title>
+<title>AETHRYX Scientific Report — ${escapeHtml(region.name)}</title>
 <style>
   body { font-family: system-ui, -apple-system, sans-serif; background:#07090e; color:#e2e8f0; margin:0; padding:32px; line-height:1.55; }
   .container { max-width:920px; margin:0 auto; }
@@ -187,7 +187,7 @@ export function generateHtmlReport(bundle: FullAnalysisBundle, aiSummary?: strin
       : ''
   }
   <div class="banner">
-    <div class="mono" style="font-size:11px;color:#38bdf8;">AETHRYX JARVIS · NASA SPACE APPS CHALLENGE 2026 · EARTH SYSTEM TREND DETECTIVE</div>
+    <div class="mono" style="font-size:11px;color:#38bdf8;">AETHRYX · NASA SPACE APPS CHALLENGE 2026 · EARTH SYSTEM TREND DETECTIVE</div>
     <h1>${escapeHtml(region.name)} — ${escapeHtml(provenance.variableName)} Trend Dossier</h1>
     <div class="meta-grid">
       <div><strong>Coordinates:</strong> <span class="mono">${region.lat.toFixed(4)}°, ${region.lon.toFixed(4)}°</span></div>
@@ -261,7 +261,7 @@ export function generatePdfReportBuffer(bundle: FullAnalysisBundle, aiSummary?: 
   doc.rect(margin, y, contentWidth, 24, 'F');
   doc.setTextColor(56, 189, 248);
   doc.setFontSize(8);
-  doc.text('AETHRYX JARVIS  |  NASA SPACE APPS 2026: EARTH SYSTEM TREND DETECTIVE', margin + 4, y + 6);
+  doc.text('AETHRYX  |  NASA SPACE APPS 2026: EARTH SYSTEM TREND DETECTIVE', margin + 4, y + 6);
   doc.setTextColor(248, 250, 252);
   doc.setFontSize(13);
   doc.text(`${region.name} — ${provenance.variableName}`, margin + 4, y + 13);

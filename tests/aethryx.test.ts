@@ -238,7 +238,7 @@ test('End-to-end HTTP server integration, auth persistence, global NASA retrieva
       const buf = Buffer.from(await expRes.arrayBuffer());
       if (fmt === 'pdf') assert.equal(buf.subarray(0, 4).toString(), '%PDF');
       if (fmt === 'html') assert.ok(buf.toString('utf8').includes('<!DOCTYPE html>'));
-      if (fmt === 'csv') assert.ok(buf.toString('utf8').includes('AETHRYX JARVIS'));
+      if (fmt === 'csv') assert.ok(buf.toString('utf8').includes('# AETHRYX —'));
     }
 
     // 7. Assistant endpoint check

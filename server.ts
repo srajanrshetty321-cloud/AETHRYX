@@ -110,24 +110,28 @@ function attachSession(req: AuthedRequest, _res: Response, next: NextFunction) {
   next();
 }
 
-function setSessionCookie(res: Response, token: string, expiresAt: string) {
-  const isProd = process.env.NODE_ENV === 'production';
+function isHttpsRequest(req: Request): boolean {
+  return process.env.NODE_ENV === 'production' || req.secure || req.headers['x-forwarded-proto'] === 'https';
+}
+
+function setSessionCookie(req: Request, res: Response, token: string, expiresAt: string) {
+  const isSecure = isHttpsRequest(req);
   const maxAge = Math.max(0, Math.floor((new Date(expiresAt).getTime() - Date.now()) / 1000));
   const parts = [
     `${SESSION_COOKIE_NAME}=${encodeURIComponent(token)}`,
     'Path=/',
     'HttpOnly',
     `Max-Age=${maxAge}`,
-    isProd ? 'SameSite=None; Secure' : 'SameSite=Lax',
+    isSecure ? 'SameSite=None; Secure' : 'SameSite=Lax',
   ];
   res.setHeader('Set-Cookie', parts.join('; '));
 }
 
-function clearSessionCookie(res: Response) {
-  const isProd = process.env.NODE_ENV === 'production';
+function clearSessionCookie(req: Request, res: Response) {
+  const isSecure = isHttpsRequest(req);
   res.setHeader(
     'Set-Cookie',
-    `${SESSION_COOKIE_NAME}=; Path=/; HttpOnly; Max-Age=0; ${isProd ? 'SameSite=None; Secure' : 'SameSite=Lax'}`
+    `${SESSION_COOKIE_NAME}=; Path=/; HttpOnly; Max-Age=0; ${isSecure ? 'SameSite=None; Secure' : 'SameSite=Lax'}`
   );
 }
 
@@ -188,10 +192,9 @@ export function createApp() {
   const app = express();
   app.set('trust proxy', 1);
 
-  // Security headers
+  // Security headers (omit X-Frame-Options so AI Studio preview iframe can embed the app)
   app.use((_req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
-    res.setHeader('X-Frame-Options', 'SAMEORIGIN');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     next();
   });
@@ -224,7 +227,7 @@ export function createApp() {
     const gemini = getGeminiStatus();
     res.json({
       status: 'ok',
-      service: 'AETHRYX JARVIS',
+      service: 'AETHRYX',
       timestamp: new Date().toISOString(),
       uptimeSeconds: Math.round(process.uptime()),
       database: db,
@@ -255,7 +258,7 @@ export function createApp() {
     try {
       const user = registerUser(parsed.data.email, parsed.data.password, parsed.data.displayName);
       const sess = createSession(user.id);
-      setSessionCookie(res, sess.token, sess.expiresAt);
+      setSessionCookie(req, res, sess.token, sess.expiresAt);
       return res.status(201).json({ user });
     } catch (err) {
       return res.status(409).json({ error: err instanceof Error ? err.message : 'Registration failed' });
@@ -277,7 +280,7 @@ export function createApp() {
       return res.status(401).json({ error: 'Invalid email or password.' });
     }
     const sess = createSession(user.id);
-    setSessionCookie(res, sess.token, sess.expiresAt);
+    setSessionCookie(req, res, sess.token, sess.expiresAt);
     return res.json({ user });
   });
 
@@ -285,7 +288,7 @@ export function createApp() {
     const cookies = parseCookies(req.headers.cookie);
     const token = cookies[SESSION_COOKIE_NAME];
     if (token) deleteSession(token);
-    clearSessionCookie(res);
+    clearSessionCookie(req, res);
     res.json({ ok: true });
   });
 
@@ -896,7 +899,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`[AETHRYX JARVIS] Mission server active on http://0.0.0.0:${PORT} (${isProd ? 'production' : 'development'})`);
+    console.log(`[AETHRYX] Mission server active on http://0.0.0.0:${PORT} (${isProd ? 'production' : 'development'})`);
   });
 }
 
@@ -904,7 +907,7 @@ async function startServer() {
 const isTestRun = process.env.NODE_TEST_CONTEXT !== undefined || process.argv.some((a) => a.includes('.test.'));
 if (!isTestRun) {
   startServer().catch((err) => {
-    console.error('[AETHRYX JARVIS] Fatal startup error:', err);
+    console.error('[AETHRYX] Fatal startup error:', err);
     process.exit(1);
   });
 }

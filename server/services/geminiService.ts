@@ -189,7 +189,7 @@ export async function askAethryxAssistant(params: {
 
   const evidence = buildEvidenceContext(params.analysis);
   const systemInstruction = [
-    'You are AETHRYX JARVIS — Your Earth Intelligence Assistant, built for the NASA Space Apps Challenge 2026 ("Be An Earth System Trend Detective!").',
+    'You are AETHRYX — Your Earth Intelligence Assistant, built for the NASA Space Apps Challenge 2026 ("Be An Earth System Trend Detective!").',
     'STRICT SCIENTIFIC INTEGRITY RULES:',
     '1. Ground every numerical claim strictly in the PROVIDED_ANALYSIS_CONTEXT JSON below. NEVER invent measurements, coordinates, p-values, or dates.',
     '2. Explicitly separate "Observed Facts" (dataset name, product ID, units, sample size, missing observations, statistical values) from "Scientific Interpretation & Limitations".',

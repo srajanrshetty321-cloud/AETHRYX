@@ -9,7 +9,7 @@ const searchCache = new Map<string, CacheEntry<GeoRegion[]>>();
 const reverseCache = new Map<string, CacheEntry<GeoRegion>>();
 
 const NOMINATIM_HEADERS = {
-  'User-Agent': 'AETHRYX-JARVIS/1.0 (NASA-Space-Apps-2026 Earth-System-Trend-Detective)',
+  'User-Agent': 'AETHRYX/1.0 (NASA-Space-Apps-2026 Earth-System-Trend-Detective)',
   Accept: 'application/json',
 };
 

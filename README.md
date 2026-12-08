@@ -1,122 +1,266 @@
 # AETHRYX
+### Your Voice. Earth's Intelligence.
 
-> **Your Voice. Earth's Intelligence.**  
-> A global NASA Earth observation, statistical trend detection, anomaly monitoring, and voice-first AI science platform built for **NASA Space Apps Challenge 2026 — Be An Earth System Trend Detective!**
+<p align="center">
+
+🚀 **LIVE DEPLOYMENT**
+
+### [🌍 OPEN AETHRYX — LIVE DEMO](YOUR_LIVE_DEPLOYMENT_URL)
+
+</p>
+
+**A global NASA Earth observation, statistical trend detection, anomaly monitoring, and voice-first AI science platform.**
+
+Built for **NASA Space Apps Challenge 2026 – Be An Earth System Trend Detective!**
 
 ---
 
-## Overview
+## 🌍 Overview
 
-**AETHRYX** connects directly to official NASA Earth science services to retrieve multi-decadal environmental time series anywhere on Earth, run non-parametric and parametric statistical trend tests, flag anomalous climate events, render live NASA GIBS satellite imagery on an interactive 3D globe, and generate evidence-grounded scientific interpretations and exportable dossiers.
+**AETHRYX** is an intelligent Earth science platform that connects directly to official NASA Earth observation services to analyze environmental changes across the planet.
+
+It retrieves multi-decadal environmental time series, performs statistical trend analysis, detects unusual climate events, displays NASA satellite imagery on an interactive 3D Earth globe, and generates evidence-grounded scientific interpretations.
+
+AETHRYX combines NASA Earth science data, statistical analysis, interactive visualization, and AI-powered assistance in one platform.
 
 ---
 
-## Screenshots
+## ✨ Key Features
+
+- 🌍 **Mission Dashboard** – View environmental telemetry, NASA data connections, and saved investigations.
+- 🛰️ **3D Earth Explorer** – Explore Earth using NASA GIBS satellite imagery.
+- 📊 **Data Laboratory** – Select NASA datasets, locations, and environmental parameters.
+- 📈 **Trend Detective** – Analyze environmental trends using statistical methods.
+- ⚠️ **Anomaly Monitor** – Identify unusual environmental events and climate extremes.
+- 🎙️ **AI Assistant & Voice Console** – Interact with the scientific assistant using voice and text.
+- 🔭 **NASA Image Explorer** – Search NASA's official image and video library.
+- 📑 **Reports & History** – Save investigations and export scientific reports.
+- ⚙️ **Settings & Diagnostics** – Manage preferences, credentials, and application health.
+
+---
+
+## 📸 Screenshots
 
 ### 1. Mission Dashboard
+
 Live telemetry overview featuring the interactive 3D NASA GIBS globe, regional NASA POWER observations, dataset connector status checks, and saved investigations.
 
 ![Mission Dashboard](screenshots/01-dashboard.png)
 
 ### 2. Earth Explorer
-Interactive 3D Earth globe built with Three.js and NASA GIBS imagery layers (Blue Marble Next Generation, MODIS Terra Reflectance, MODIS NDVI, GPM IMERG Precipitation, AIRS Surface Air Temperature) with coordinate picking, custom bounding boxes, and polygon selection.
+
+Interactive 3D Earth globe built with Three.js and NASA GIBS imagery layers, including Blue Marble Next Generation, MODIS Terra Reflectance, MODIS NDVI, GPM IMERG Precipitation, and AIRS Surface Air Temperature.
 
 ![Earth Explorer](screenshots/02-earth-explorer.png)
 
 ### 3. Data Laboratory
-Configure global targets (city, coordinates, bounding box, or preset biomes), select NASA datasets (`NASA-POWER`, `MERRA2`, `GPM-IMERG`, `MODIS`, `AIRS`, `OMI`, `GLDAS`), toggle between **Live NASA Data** and **Demo Mode**, compare two global regions side-by-side, and inspect dataset provenance metadata.
+
+Configure global targets, select NASA datasets, compare environmental observations across regions, and inspect dataset provenance metadata.
 
 ![Data Laboratory](screenshots/03-data-laboratory.png)
 
 ### 4. Trend Detective
-Full statistical trend diagnostics combining **Ordinary Least Squares (OLS) regression** with 95% confidence intervals, **Mann-Kendall** and **Seasonal Mann-Kendall** rank tests, **Sen's slope** estimation, lag-1 autocorrelation, forecast holdout overlays, and one-click PDF/SVG export.
+
+Perform statistical trend analysis using Ordinary Least Squares regression, Mann-Kendall tests, Seasonal Mann-Kendall tests, Sen's slope estimation, lag-1 autocorrelation, and confidence intervals.
 
 ![Trend Detective](screenshots/04-trend-detective.png)
 
 ### 5. Anomaly Monitor
-Detect and inspect environmental extremes using configurable **Seasonal Deviation**, **Z-Score**, **IQR**, and **Moving Average** methods with adjustable $\sigma$ thresholds and severity breakdowns.
+
+Detect and inspect environmental extremes using Seasonal Deviation, Z-Score, IQR, and Moving Average methods with adjustable thresholds.
 
 ![Anomaly Monitor](screenshots/05-anomaly-monitor.png)
 
 ### 6. AI Assistant & Voice Console
-Voice-first scientific assistant using Web Speech recognition and speech synthesis alongside server-side Gemini reasoning (with deterministic evidence-grounded fallback) strictly tied to the active dataset, provenance, and statistical results.
+
+Voice-enabled scientific assistant using Web Speech recognition, speech synthesis, and server-side Gemini reasoning with evidence-grounded fallback.
 
 ![AI Assistant](screenshots/06-ai-assistant.png)
 
 ### 7. NASA Image Explorer
-Live search across the official NASA Image and Video Library (`images-api.nasa.gov`) for satellite imagery and Earth observation photography.
+
+Search NASA's official Image and Video Library for satellite imagery and Earth observation photography.
 
 ![NASA Image Explorer](screenshots/07-nasa-images.png)
 
 ### 8. Reports & History
-Browse persisted trend investigations, saved geographic bookmarks, and AI conversation threads stored in SQLite, and export scientific reports in **PDF**, **HTML**, or **CSV** format.
+
+Access saved investigations, geographic bookmarks, AI conversations, and exportable scientific reports in PDF, HTML, and CSV formats.
 
 ![Reports and History](screenshots/08-reports-history.png)
 
 ### 9. Settings & Health Diagnostics
-Investigator authentication (HTTP-only signed sessions), optional AES-256-GCM encrypted NASA Earthdata Bearer Token management, default mode/aggregation preferences, and live database & Gemini status diagnostics.
+
+Manage investigator authentication, optional encrypted NASA Earthdata credentials, application preferences, and system diagnostics.
 
 ![Settings](screenshots/09-settings.png)
 
 ---
 
-## Supported NASA Data Sources
+## 🛰️ Supported NASA Data Sources
 
 | Dataset ID | Product / Source | Access |
 |---|---|---|
-| `NASA-POWER` | NASA LaRC POWER (`POWER_SYN1deg_MERRA2_v2.10.3`) | Public REST API (no token required) |
-| `MERRA2` | NASA GES DISC (`M2TMNXSLV.5.12.4`) | CMR metadata live + Earthdata token for OPeNDAP |
-| `GPM-IMERG` | NASA GES DISC (`GPM_3IMERGM.07`) | CMR metadata live + Earthdata token |
-| `MODIS` | NASA LP DAAC (`MOD13Q1.061` / `MOD11A2.061`) | CMR metadata live + Earthdata token |
-| `AIRS` | NASA GES DISC / JPL (`AIRS3STM.7.0`) | CMR metadata live + Earthdata token |
-| `OMI` | NASA GES DISC / KNMI (`OMDOAO3e.003` / `OMNO2d.003`) | CMR metadata live + Earthdata token |
-| `GLDAS` | NASA GES DISC (`GLDAS_NOAH025_M.2.1`) | CMR metadata live + Earthdata token |
-| `NASA GIBS` | Global Imagery Browse Services WMTS/WMS | Public live globe textures |
-| `NASA Images` | `images-api.nasa.gov` | Public live media archive |
+| NASA-POWER | NASA LaRC POWER | Public REST API |
+| MERRA2 | NASA GES DISC | CMR metadata and Earthdata authentication for OPeNDAP |
+| GPM-IMERG | NASA GES DISC | CMR metadata and Earthdata authentication |
+| MODIS | NASA LP DAAC | CMR metadata and Earthdata authentication |
+| AIRS | NASA GES DISC / JPL | CMR metadata and Earthdata authentication |
+| OMI | NASA GES DISC / KNMI | CMR metadata and Earthdata authentication |
+| GLDAS | NASA GES DISC | CMR metadata and Earthdata authentication |
+| NASA GIBS | Global Imagery Browse Services | Public live imagery |
+| NASA Images | NASA Image and Video Library | Public API |
 
 ---
 
-## Tech Stack
+## 🛠️ Technology Stack
 
-- **Frontend:** React 19, TypeScript, Tailwind CSS v4, Three.js (`EarthGlobe3D`), Lucide icons, custom SVG scientific charts
-- **Backend:** Node.js 22, Express 4, Zod validation, `node:sqlite` (WAL mode), jsPDF report generator
-- **AI Integration:** `@google/genai` (server-side only) with deterministic scientific fallback
+### Frontend
+- React 19
+- TypeScript
+- Tailwind CSS v4
+- Three.js
+- Lucide Icons
+- Custom SVG Scientific Charts
+
+### Backend
+- Node.js 22
+- Express 4
+- Zod Validation
+- SQLite (WAL Mode)
+- jsPDF
+
+### AI Integration
+- Google Gemini API
+- `@google/genai`
+- Evidence-grounded deterministic fallback
 
 ---
 
-## Getting Started
+## ⚙️ Getting Started
 
 ### Prerequisites
 
-- **Node.js 22+** (uses built-in `node:sqlite`)
-- **npm**
+- Node.js 22 or later
+- npm
+- Google Gemini API key (optional)
+- NASA Earthdata Login token (optional)
 
-### Installation & Development
+### 1. Clone the Repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+### 2. Open the Project
+
+```bash
+cd AETHRYX
+```
+
+### 3. Install Dependencies
 
 ```bash
 npm install
+```
+
+### 4. Configure Environment Variables
+
+Copy the example environment file:
+
+```bash
 cp .env.example .env
+```
+
+Configure the following variables in `.env`:
+
+```env
+GEMINI_API_KEY=
+EARTHDATA_TOKEN=
+SESSION_SECRET=
+DB_PATH=./data/aethryx.db
+APP_URL=http://localhost:3000
+```
+
+### 5. Start Development Server
+
+```bash
 npm run dev
 ```
 
-The application runs on `http://localhost:3000`.
+### 6. Open in Browser
 
-### Environment Variables
+```text
+http://localhost:3000
+```
 
-See `.env.example`:
+---
 
-- `GEMINI_API_KEY` — Optional server-side Gemini API key for live AI scientific explanations (deterministic evidence-grounded fallback activates automatically if unset).
-- `EARTHDATA_TOKEN` — Optional NASA Earthdata Login Bearer Token for authenticated OPeNDAP datasets.
-- `SESSION_SECRET` — Secret used for session signing and AES-256-GCM credential encryption.
-- `DB_PATH` — Optional custom SQLite database file path (defaults to `./data/aethryx.db`).
-- `APP_URL` — Optional allowed origin URL for CORS.
+## 📜 Available Scripts
 
-### Scripts
-
-| Script | Description |
+| Command | Description |
 |---|---|
-| `npm run dev` | Start Express + Vite dev server on port 3000 |
-| `npm run build` | Build frontend (`dist/`) and bundle server (`dist-server/server.mjs`) |
-| `npm start` | Run production server (`NODE_ENV=production node dist-server/server.mjs`) |
-| `npm run lint` | Run TypeScript type checking (`tsc --noEmit`) |
-| `npm test` | Run statistical engine and HTTP integration tests (`tsx --test tests/*.test.ts`) |
+| `npm run dev` | Start Express and Vite development server |
+| `npm run build` | Build frontend and backend |
+| `npm start` | Start production server |
+| `npm run lint` | Run TypeScript type checking |
+| `npm test` | Run statistical engine and HTTP integration tests |
+
+---
+
+## 🔐 Security
+
+- HTTP-only signed sessions.
+- Optional AES-256-GCM encrypted NASA Earthdata token storage.
+- Server-side Gemini API integration.
+- Environment-based secret management.
+- Input validation using Zod.
+
+**Important:** Never upload `.env` files, API keys, access tokens, or private database files to GitHub.
+
+---
+
+## 🎯 Project Goal
+
+AETHRYX aims to make Earth system trend detection more accessible by combining official NASA observations, statistical methods, interactive Earth visualization, and AI-assisted scientific interpretation.
+
+The platform helps users explore environmental changes, identify significant trends, investigate anomalies, and understand Earth's changing systems.
+
+---
+
+## 👨‍💻 Project Information
+
+| Detail | Description |
+|---|---|
+| Project Name | AETHRYX |
+| Tagline | Your Voice. Earth's Intelligence. |
+| Challenge | NASA Space Apps Challenge 2026 |
+| Challenge Theme | Be An Earth System Trend Detective! |
+| Domain | Earth Observation, AI, Data Science |
+| Frontend | React, TypeScript, Tailwind CSS |
+| Backend | Node.js, Express |
+| Database | SQLite |
+
+---
+
+## 🌎 Official Resources
+
+- [NASA Official Website](https://www.nasa.gov/)
+- [NASA Earthdata](https://www.earthdata.nasa.gov/)
+- [NASA POWER](https://power.larc.nasa.gov/)
+- [NASA GIBS](https://www.earthdata.nasa.gov/data/tools/gibs)
+- [NASA Image and Video Library](https://images.nasa.gov/)
+- [NASA Space Apps Challenge](https://www.spaceappschallenge.org/)
+
+---
+
+## 📄 License
+
+Add an appropriate open-source license before distributing the project.
+
+---
+
+### AETHRYX
+**Your Voice. Earth's Intelligence.**
+
+*Exploring Earth. Detecting Trends. Understanding Our Planet.*
